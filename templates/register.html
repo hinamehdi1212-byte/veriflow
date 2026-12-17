@@ -1,0 +1,38 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="container auth">
+  <div class="auth-side">
+    <h1>Start your verification</h1>
+    <p>Create a free borrower account. It takes about three minutes to submit your ID and selfie so a lender can review your small-business loan request.</p>
+    <ul class="ticks">
+      <li>{{ icon('doc', 20) }} Step 1 – Your details</li>
+      <li>{{ icon('upload', 20) }} Step 2 – ID card photos</li>
+      <li>{{ icon('camera', 20) }} Step 3 – A quick selfie</li>
+      <li>{{ icon('usercheck', 20) }} Step 4 – A person reviews it</li>
+    </ul>
+  </div>
+  <form class="card form" method="post" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <h2>Create your account</h2>
+    <label>Full name
+      <input type="text" name="full_name" value="{{ form.full_name }}" autocomplete="name" required maxlength="80" placeholder="As written on your CNIC">
+    </label>
+    <label>Email address
+      <input type="email" name="email" value="{{ form.email }}" autocomplete="email" required placeholder="you@example.com">
+    </label>
+    <label>Password
+      <span class="pw"><input type="password" name="password" id="pw1" autocomplete="new-password" required placeholder="At least 10 characters"><button type="button" class="pw-toggle" aria-label="Show password">{{ icon('eye', 18) }}</button></span>
+      <span class="meter" id="meter"><i></i></span>
+      <span class="hint" id="meter-text">Use upper and lower case letters, a number and a symbol.</span>
+    </label>
+    <label>Confirm password
+      <input type="password" name="confirm" autocomplete="new-password" required placeholder="Type it again">
+    </label>
+    <label class="check"><input type="checkbox" name="agree" required>
+      <span>I accept the <a href="{{ url_for('privacy') }}" target="_blank">Privacy &amp; Security</a> policy and the <a href="{{ url_for('terms') }}" target="_blank">Terms</a>.</span></label>
+    <button class="btn btn-primary btn-block" type="submit">Create account{{ icon('arrow', 18) }}</button>
+    <p class="muted small center">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </form>
+</section>
+{% endblock %}

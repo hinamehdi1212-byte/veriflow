@@ -1,0 +1,63 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon, risk_badge, status_badge %}
+{% block title %}Review {{ a.full_name }}{% endblock %}
+{% block content %}
+<section class="container">
+  <a class="back" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <div class="page-head row-between">
+    <div><span class="eyebrow">Application #{{ a.id }}</span><h1>{{ a.full_name }}</h1></div>
+    <div class="badges">{{ risk_badge(a.risk_level) }} {{ status_badge(a.status) }}</div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="stack">
+      <div class="card pad">
+        <h3>{{ icon('doc', 22) }} Documents</h3>
+        <div class="docs">
+          <figure><img src="{{ url_for('files', app_id=a.id, kind='id_front') }}" alt="ID front"><figcaption>ID – front</figcaption></figure>
+          <figure><img src="{{ url_for('files', app_id=a.id, kind='id_back') }}" alt="ID back"><figcaption>ID – back</figcaption></figure>
+          <figure><img src="{{ url_for('files', app_id=a.id, kind='selfie') }}" alt="Selfie"><figcaption>Selfie</figcaption></figure>
+        </div>
+        <p class="muted small">{{ icon('info', 16) }} Compare the selfie with the ID photo yourself. Automatic face matching and liveness detection are planned for a later version.</p>
+      </div>
+      <div class="card pad">
+        <h3>{{ icon('user', 22) }} Applicant &amp; business</h3>
+        <dl class="facts">
+          <div><dt>CNIC</dt><dd>{{ cnic }}</dd></div>
+          <div><dt>Phone</dt><dd>{{ a.phone }}</dd></div>
+          <div><dt>City</dt><dd>{{ a.city }}</dd></div>
+          <div><dt>Business</dt><dd>{{ a.business_type }}</dd></div>
+          <div><dt>Loan requested</dt><dd>{{ a.loan_amount|pkr }}</dd></div>
+          <div><dt>Submitted</dt><dd>{{ a.created_at|when }}</dd></div>
+        </dl>
+        <h4>Business idea</h4>
+        <p class="idea">{{ a.business_idea }}</p>
+      </div>
+    </div>
+
+    <aside class="stack">
+      <div class="card pad apc-lite">
+        <div class="row-between"><h3>{{ icon('shield', 22) }} Risk indicators</h3><b class="score">{{ a.risk_score }}<small>/100</small></b></div>
+        <div class="bar"><i class="{{ 'g' if a.risk_level == 'Low' else 'o' if a.risk_level == 'Medium' else 'r' }}" data-width="{{ a.risk_score }}"></i></div>
+        <ul class="signals">
+          {% for s in signals %}
+          <li><span class="dot {{ s.level|lower }}"></span><div><b>{{ s.name }}</b><small>{{ s.note }}</small></div><em class="lv {{ s.level|lower }}">{{ s.level }}</em></li>
+          {% endfor %}
+        </ul>
+        <p class="muted small">Illustrative rules-based demo score.</p>
+      </div>
+      <form class="card pad form" method="post" action="{{ url_for('decision', app_id=a.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <h3>{{ icon('usercheck', 22) }} Your decision</h3>
+        <label>Note (the borrower can see this)
+          <textarea name="notes" rows="3" maxlength="500" placeholder="Reason or next steps…">{{ a.reviewer_notes or '' }}</textarea>
+        </label>
+        <div class="decide">
+          <button class="btn btn-success" name="status" value="approved" type="submit">{{ icon('check', 18) }}Approve</button>
+          <button class="btn btn-ghost" name="status" value="in_review" type="submit">{{ icon('clock', 18) }}Needs review</button>
+          <button class="btn btn-danger" name="status" value="rejected" type="submit">{{ icon('x', 18) }}Reject</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="container auth">
+  <div class="auth-side">
+    <h1>Welcome back</h1>
+    <p>Log in as a <b>borrower</b> to continue your verification, or as a <b>lender</b> to review applicants.</p>
+    <ul class="ticks">
+      <li>{{ icon('lock', 20) }} Encrypted data and photos</li>
+      <li>{{ icon('shield', 20) }} Account lock after repeated wrong passwords</li>
+      <li>{{ icon('clock', 20) }} Automatic logout when idle</li>
+    </ul>
+  </div>
+  <form class="card form" method="post" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <h2>Log in</h2>
+    <label>Email address
+      <input type="email" name="email" value="{{ email }}" autocomplete="username" required autofocus placeholder="you@example.com">
+    </label>
+    <label>Password
+      <span class="pw"><input type="password" name="password" autocomplete="current-password" required placeholder="Your password"><button type="button" class="pw-toggle" aria-label="Show password">{{ icon('eye', 18) }}</button></span>
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">{{ icon('login', 18) }}Log in</button>
+    <p class="muted small center">New borrower? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </form>
+</section>
+{% endblock %}

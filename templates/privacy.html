@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon %}
+{% block title %}Privacy &amp; Security{% endblock %}
+{% block content %}
+<section class="container narrow legal">
+  <span class="eyebrow">Privacy &amp; Security</span>
+  <h1>How Veriflow protects your data</h1>
+  <p class="muted">Last updated {{ year }}. This page explains in simple words what we collect, why, and how we keep it safe.</p>
+
+  <h2>{{ icon('file', 22) }} What we collect</h2>
+  <ul><li>Account details: name, email and a password (stored only as a one-way hash).</li>
+  <li>Verification details: CNIC number, mobile number, city, business information and the loan amount you request.</li>
+  <li>Photos: the front and back of your ID card and one selfie.</li>
+  <li>Technical details: IP address and browser type, used for fraud checks, and an audit log of important actions.</li></ul>
+
+  <h2>{{ icon('usercheck', 22) }} Why we collect it</h2>
+  <p>Only to verify your identity, estimate risk and let a lender decide on your small-business loan request. We do not sell your data and we do not use it for advertising.</p>
+
+  <h2>{{ icon('lock', 22) }} How we protect it</h2>
+  <ul>
+    <li><b>Encryption:</b> CNIC numbers and all photos are encrypted before being saved.</li>
+    <li><b>Safe uploads:</b> every photo is checked, re-created as a clean image (hidden location data is removed) and stored under a random name.</li>
+    <li><b>Private photos:</b> photos are never public; only you and a reviewing lender can open them.</li>
+    <li><b>Strong logins:</b> hashed passwords, strong-password rules, account lock after repeated wrong passwords and automatic logout after 30 idle minutes.</li>
+    <li><b>Attack protection:</b> CSRF tokens, a strict content-security policy, secure cookies, rate limiting and parameterised database queries.</li>
+    <li><b>Limited display:</b> lenders see your CNIC only on the review page, and every view is written to the audit log.</li>
+  </ul>
+
+  <h2>{{ icon('clock', 22) }} How long we keep it</h2>
+  <p>Until you delete your account. You can erase your account, photos and application yourself at any time from <b>Borrower Verification → My verification → Delete my data</b>.</p>
+
+  <h2>{{ icon('eye', 22) }} Your choices</h2>
+  <ul><li>You can ask to see, correct or delete your information.</li><li>You can withdraw consent by deleting your account.</li><li>A real person — not only software — makes the final decision on every application.</li></ul>
+
+  <h2>{{ icon('info', 22) }} Honest note about this version</h2>
+  <p>This is a working prototype. The risk score is an <b>illustrative, rules-based demo score</b>. Face matching, liveness detection and verification against official databases are planned and are not yet live. Do not use real CNIC data in a public demo.</p>
+</section>
+{% endblock %}

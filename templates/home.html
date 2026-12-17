@@ -1,0 +1,112 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon %}
+{% block title %}Trust every customer. Detect risk earlier.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill">{{ icon('bank', 18) }} For microfinance &amp; digital lenders</span>
+      <h1>Trust every customer.<br><span class="hl">Detect risk</span> earlier.</h1>
+      <p class="lead">Veriflow is a Pakistan-first <b>KYC</b> and <b>fraud-risk</b> platform. Lend to the next small business with confidence — verify every borrower’s ID and selfie before you approve the loan.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">{{ icon('scan', 20) }}Start borrower verification</a>
+        <a class="btn btn-accent btn-lg" href="{{ url_for('login') }}?role=lender">{{ icon('dash', 20) }}Lender dashboard</a>
+      </div>
+      <ul class="hero-points">
+        <li>{{ icon('check', 18) }} Encrypted ID &amp; photos</li>
+        <li>{{ icon('check', 18) }} Human-review workflow</li>
+        <li>{{ icon('check', 18) }} Transparent risk signals</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="apc">
+        <div class="apc-top"><span>{{ icon('shield', 22) }} Applicant Risk Overview</span><b class="okpill">{{ icon('check', 16) }} Low Risk</b></div>
+        <div class="apc-body">
+          <img src="{{ url_for('static', filename='img/sample-applicant.png') }}" alt="" width="150" height="170">
+          <div class="apc-info"><small>Name</small><b>Ali Raza</b><small>CNIC</small><b>42201-1234567-1</b><small>Verification Status</small><b class="green">Verified</b></div>
+        </div>
+        <div class="apc-score"><span>Risk Score</span><b>18 / 100</b></div>
+        <div class="bar"><i data-width="18"></i></div>
+        <div class="chips"><span>ID Document <b>Low</b></span><span>Watchlist <b>Low</b></span><span>Velocity <b>Low</b></span><span>Device Risk <b>Low</b></span><span>IP Reputation <b>Low</b></span></div>
+        <small class="demo">Illustrative demo data</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="serve">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Who we serve</span><h2>Made for the people who fund small-business dreams</h2></div>
+    <div class="grid4">
+      <article class="card feature"><div class="round-icon">{{ icon('phone', 30) }}</div><h3>Fintechs</h3><p>Onboard customers securely.</p></article>
+      <article class="card feature"><div class="round-icon">{{ icon('wallet', 30) }}</div><h3>Digital Wallets</h3><p>Verify every new account.</p></article>
+      <article class="card feature hi"><span class="tag">For loan providers</span><div class="round-icon o">{{ icon('bank', 30) }}</div><h3>Microfinance Institutions</h3><p>Check small-business borrowers.</p></article>
+      <article class="card feature hi"><span class="tag">For loan providers</span><div class="round-icon o">{{ icon('cash', 30) }}</div><h3>Digital Lenders</h3><p>Screen every loan applicant.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>From selfie and ID to a clear risk score</h2></div>
+    <ol class="flow">
+      <li><div class="round-icon">{{ icon('doc', 32) }}<em>1</em></div><h3>Document Check</h3><p>ID card photos are examined.</p></li>
+      <li><div class="round-icon">{{ icon('file', 32) }}<em>2</em></div><h3>Details Captured</h3><p>CNIC and business details are recorded.</p></li>
+      <li><div class="round-icon">{{ icon('scan', 32) }}<em>3</em></div><h3>Selfie</h3><p>Borrower takes a live selfie.</p></li>
+      <li><div class="round-icon">{{ icon('zap', 32) }}<em>4</em></div><h3>Risk Indicators</h3><p>ID, watchlist, velocity, device and more.</p></li>
+      <li><div class="round-icon o">{{ icon('usercheck', 32) }}<em>5</em></div><h3>Human Review</h3><p>A lender makes the final decision.</p></li>
+    </ol>
+    <div class="cta-banner">From <b>selfie and ID</b> to a clear <b>risk score</b> — before the loan is approved.</div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Why we’re different</span><h2>Built for Pakistan, built to be trusted</h2></div>
+    <div class="grid2 big">
+      <article class="card row-card"><div class="round-icon">{{ icon('pin', 30) }}</div><div><h3>Pakistan-first Onboarding</h3><p>Designed for Pakistani IDs (CNIC) and customers.</p></div></article>
+      <article class="card row-card"><div class="round-icon">{{ icon('layers', 30) }}</div><div><h3>Modular Integration</h3><p>Plug in only what you need.</p></div></article>
+      <article class="card row-card"><div class="round-icon">{{ icon('eye', 30) }}</div><div><h3>Transparent Risk Signals</h3><p>See what is behind every score.</p></div></article>
+      <article class="card row-card"><div class="round-icon">{{ icon('usercheck', 30) }}</div><div><h3>Human-review Workflow</h3><p>People make the final call.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="security">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Security first</span><h2>Your borrowers’ data is protected at every step</h2></div>
+    <div class="grid3">
+      <article class="card feature left"><div class="round-icon g">{{ icon('lock', 28) }}</div><h3>Encrypted at rest</h3><p>CNIC numbers and ID photos are encrypted before they are saved.</p></article>
+      <article class="card feature left"><div class="round-icon g">{{ icon('key', 28) }}</div><h3>Strong accounts</h3><p>Hashed passwords, strong-password rules, account lock-out and automatic logout.</p></article>
+      <article class="card feature left"><div class="round-icon g">{{ icon('shield', 28) }}</div><h3>Attack protection</h3><p>CSRF protection, strict content policy, rate limiting and safe photo uploads.</p></article>
+      <article class="card feature left"><div class="round-icon g">{{ icon('eye', 28) }}</div><h3>Private by design</h3><p>Photos are never public. Only reviewing lenders can open them, and every view is logged.</p></article>
+      <article class="card feature left"><div class="round-icon g">{{ icon('trash', 28) }}</div><h3>You own your data</h3><p>Borrowers can permanently delete their account and photos at any time.</p></article>
+      <article class="card feature left"><div class="round-icon g">{{ icon('file', 28) }}</div><h3>Audit trail</h3><p>Logins, reviews and decisions are recorded so every action can be traced.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="status">
+  <div class="container grid2 split">
+    <div class="card pad">
+      <h3>{{ icon('doc', 22) }} Product status</h3>
+      <ul class="ticks dark"><li>{{ icon('check', 20) }} Functional Flask prototype with form and uploads</li><li>{{ icon('check', 20) }} Basic file validation</li><li>{{ icon('check', 20) }} Illustrative rules-based demo score</li></ul>
+      <div class="planned"><b>Planned – not live yet</b><p>Face matching, liveness detection, production-grade document authenticity and integrations.</p></div>
+    </div>
+    <div class="card pad">
+      <h3>{{ icon('route', 22) }} Roadmap</h3>
+      <ol class="roadmap"><li>Pilot</li><li>Biometric / OCR integrations</li><li>Secure multi-tenant SaaS / API</li><li class="last">Cloud Run launch</li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="container final-in">
+    <h2>Let’s build a safer, smarter Digital Pakistan together.</h2>
+    <p>Seeking strategic partners and funding to scale Veriflow and bring secure identity verification to every Pakistani.</p>
+    <div class="cta-row center-row">
+      <a class="btn btn-accent btn-lg" href="{{ url_for('register') }}">Get started{{ icon('arrow', 20) }}</a>
+      <a class="btn btn-light btn-lg" href="{{ url_for('privacy') }}">{{ icon('lock', 20) }}Privacy &amp; Security</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon %}
+{% block title %}Borrower Verification{% endblock %}
+{% block content %}
+<section class="container narrow wide">
+  <div class="page-head">
+    <span class="eyebrow">Borrower verification</span>
+    <h1>Verify your identity in 4 easy steps</h1>
+    <p class="muted">So a lender can trust your small-business loan request. Your photos are encrypted and only a reviewing lender can see them.</p>
+  </div>
+
+  <ol class="stepper" id="stepper">
+    <li class="on" data-s="1"><i>{{ icon('doc', 20) }}</i><span>Your details</span></li>
+    <li data-s="2"><i>{{ icon('upload', 20) }}</i><span>ID card</span></li>
+    <li data-s="3"><i>{{ icon('camera', 20) }}</i><span>Selfie</span></li>
+    <li data-s="4"><i>{{ icon('shield', 20) }}</i><span>Review &amp; submit</span></li>
+  </ol>
+
+  <form class="card pad wizard" id="wizard" method="post" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <fieldset class="step on" data-step="1">
+      <legend>Step 1 · Your details &amp; business</legend>
+      <div class="grid2">
+        <label>Full name (as on CNIC)
+          <input name="full_name" required maxlength="80" value="{{ form.full_name or user.full_name }}" placeholder="e.g. Ali Raza">
+        </label>
+        <label>CNIC number
+          <input name="cnic" required inputmode="numeric" maxlength="15" value="{{ form.cnic }}" placeholder="42201-1234567-1" data-mask="cnic">
+        </label>
+        <label>Mobile number
+          <input name="phone" required inputmode="tel" maxlength="14" value="{{ form.phone }}" placeholder="0300-1234567">
+        </label>
+        <label>City
+          <input name="city" required maxlength="60" value="{{ form.city }}" placeholder="e.g. Lahore">
+        </label>
+        <label>Type of business
+          <select name="business_type" required>
+            <option value="">Choose…</option>
+            {% for b in business_types %}<option {{ 'selected' if form.business_type == b }}>{{ b }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Loan amount needed (PKR)
+          <input name="loan_amount" required inputmode="numeric" maxlength="7" value="{{ form.loan_amount }}" placeholder="e.g. 150000">
+        </label>
+      </div>
+      <label>Tell us about your business idea
+        <textarea name="business_idea" required rows="4" maxlength="600" placeholder="What will you sell or do? Who are your customers? How will the loan help?">{{ form.business_idea }}</textarea>
+        <span class="hint"><span id="count">0</span>/600 characters</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="step" data-step="2">
+      <legend>Step 2 · Upload your ID card</legend>
+      <p class="muted">Use a bright place. Put the card flat, show all four corners and avoid shine. JPG, PNG or WEBP, up to 5 MB each.</p>
+      <div class="grid2">
+        <label class="drop" data-drop>
+          <input type="file" name="id_front" accept="image/jpeg,image/png,image/webp" required>
+          <div class="drop-body"><div class="round-icon">{{ icon('upload', 28) }}</div><b>ID card – FRONT</b><span>Click or drop a photo here</span></div>
+          <img class="preview" alt="Preview of the front of your ID" hidden>
+        </label>
+        <label class="drop" data-drop>
+          <input type="file" name="id_back" accept="image/jpeg,image/png,image/webp" required>
+          <div class="drop-body"><div class="round-icon">{{ icon('upload', 28) }}</div><b>ID card – BACK</b><span>Click or drop a photo here</span></div>
+          <img class="preview" alt="Preview of the back of your ID" hidden>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="step" data-step="3">
+      <legend>Step 3 · Take a selfie</legend>
+      <p class="muted">Look straight at the camera in good light, without sunglasses or a cap. On a phone this opens the front camera.</p>
+      <label class="drop selfie" data-drop>
+        <input type="file" name="selfie" accept="image/jpeg,image/png,image/webp" capture="user" required>
+        <div class="drop-body"><div class="round-icon">{{ icon('camera', 28) }}</div><b>Your selfie</b><span>Tap to take or choose a photo</span></div>
+        <img class="preview" alt="Preview of your selfie" hidden>
+      </label>
+    </fieldset>
+
+    <fieldset class="step" data-step="4">
+      <legend>Step 4 · Review &amp; submit</legend>
+      <dl class="facts" id="summary"></dl>
+      <label class="check"><input type="checkbox" name="consent" required>
+        <span>I confirm the details are true and I <b>consent</b> to Veriflow verifying my identity and sharing this application with lenders. I have read the <a href="{{ url_for('privacy') }}" target="_blank">Privacy &amp; Security</a> policy.</span></label>
+    </fieldset>
+
+    <p class="form-error" id="form-error" hidden></p>
+    <div class="wizard-nav">
+      <button type="button" class="btn btn-ghost" id="prev" hidden>Back</button>
+      <button type="button" class="btn btn-primary" id="next">Continue{{ icon('arrow', 18) }}</button>
+      <button type="submit" class="btn btn-accent" id="submit" hidden>{{ icon('shield', 18) }}Submit for verification</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

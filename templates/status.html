@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon, status_badge %}
+{% block title %}My Verification{% endblock %}
+{% block content %}
+<section class="container narrow">
+  <h1>My verification</h1>
+  {% if not a %}
+    <div class="card pad center">
+      <div class="round-icon">{{ icon('scan', 34) }}</div>
+      <h2>You have not started yet</h2>
+      <p class="muted">Submit your details, ID card and a selfie so a lender can review your loan request.</p>
+      <a class="btn btn-primary" href="{{ url_for('verify') }}">Start verification{{ icon('arrow', 18) }}</a>
+    </div>
+  {% else %}
+    <div class="card pad">
+      <div class="row-between">
+        <div><div class="muted small">Application #{{ a.id }}</div><h2>{{ a.full_name }}</h2></div>
+        {{ status_badge(a.status) }}
+      </div>
+      <ol class="timeline">
+        <li class="done"><b>Submitted</b><span>{{ a.created_at|when }}</span></li>
+        <li class="{{ 'done' if a.status != 'pending' else 'now' }}"><b>Checked by Veriflow</b><span>Photos and details are checked automatically.</span></li>
+        <li class="{{ 'done' if a.status in ('approved','rejected') else 'now' if a.status == 'in_review' else '' }}"><b>Human review</b><span>A lender looks at your application.</span></li>
+        <li class="{{ 'done' if a.status in ('approved','rejected') else '' }}"><b>Decision</b><span>{{ 'Congratulations – your application was approved.' if a.status == 'approved' else 'Your application was not approved this time.' if a.status == 'rejected' else 'You will see the result here.' }}</span></li>
+      </ol>
+      {% if a.reviewer_notes %}<div class="note"><b>Message from the lender:</b> {{ a.reviewer_notes }}</div>{% endif %}
+      <dl class="facts">
+        <div><dt>Business</dt><dd>{{ a.business_type }}</dd></div>
+        <div><dt>Loan requested</dt><dd>{{ a.loan_amount|pkr }}</dd></div>
+        <div><dt>City</dt><dd>{{ a.city }}</dd></div>
+        <div><dt>CNIC</dt><dd>•••• {{ a.cnic_last4 }}</dd></div>
+      </dl>
+      {% if a.status == 'rejected' %}<a class="btn btn-primary" href="{{ url_for('verify') }}">Submit again{{ icon('arrow', 18) }}</a>{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="card pad danger-zone">
+    <h3>{{ icon('trash', 20) }} Delete my data</h3>
+    <p class="muted">You can permanently erase your account, photos and application at any time. This cannot be undone.</p>
+    <form method="post" action="{{ url_for('delete_account') }}" class="inline-form" data-confirm="Delete your account and ALL your data forever?">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="password" name="password" placeholder="Enter your password to confirm" required autocomplete="current-password">
+      <button class="btn btn-danger" type="submit">Delete everything</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% from '_macros.html' import icon %}
+{% block title %}Terms of Use{% endblock %}
+{% block content %}
+<section class="container narrow legal">
+  <span class="eyebrow">Terms of Use</span>
+  <h1>Simple, fair terms</h1>
+  <ol>
+    <li><b>True information.</b> You agree that everything you submit is true and that the documents belong to you.</li>
+    <li><b>Your account.</b> Keep your password private. You are responsible for activity on your account.</li>
+    <li><b>No misuse.</b> Do not upload other people’s documents, try to break the site, or use automated tools against it.</li>
+    <li><b>Decisions.</b> Veriflow helps lenders review applications. Approval of any loan is the lender’s own decision; Veriflow does not lend money.</li>
+    <li><b>Prototype.</b> Scores are illustrative and provided “as is” without guarantee.</li>
+    <li><b>Your data.</b> How we handle it is explained in the <a href="{{ url_for('privacy') }}">Privacy &amp; Security</a> page.</li>
+  </ol>
+</section>
+{% endblock %}
