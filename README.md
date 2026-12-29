@@ -85,8 +85,3 @@ config.py     settings                               manage.py    setup / demo d
 templates/    HTML pages                             static/      CSS, JavaScript, logo, fonts
 tests/        automatic tests                        instance/    your data (private!)
 ```
-
-
-## Deploy on Render (free plan)
-
-This repo ships `render.yaml`. In Render, create a new Web Service from this repo, keep the blueprint defaults, and set two secret values when asked: `VERIFLOW_SECRET_KEY` and `VERIFLOW_DATA_KEY` (any long random text works). The site then runs with gunicorn and gets a public HTTPS URL.
